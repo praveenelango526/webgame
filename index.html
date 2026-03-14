@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What Kind of Human Are You? 🧬</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- Floating background blobs -->
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+  <div class="bg-blob blob-4"></div>
+
+  <div class="game-shell">
+
+    <!-- ═══════════════════════════════════════════
+         SCREEN 1: Welcome / Name Entry
+    ═══════════════════════════════════════════ -->
+    <div id="screen-welcome" class="screen active">
+      <div class="card welcome-card">
+        <div class="logo-badge">🧬 HUMAN ANALYSER 3000</div>
+        <h1 class="game-title">What Kind of<br/><span class="highlight">Human</span><br/>Are You?</h1>
+        <p class="subtitle">5 questions. 1 shocking verdict. Infinite shame. 😂</p>
+
+        <div class="input-group">
+          <label for="playerName" class="input-label">First, who are we analysing?</label>
+          <div class="name-input-wrap">
+            <span class="input-emoji">👤</span>
+            <input
+              type="text"
+              id="playerName"
+              class="name-input"
+              placeholder="Enter your name…"
+              maxlength="30"
+              autocomplete="off"
+            />
+          </div>
+          <p id="nameError" class="field-error" hidden>Please enter your name to proceed! 👆</p>
+        </div>
+
+        <button class="btn btn-start" onclick="startGame()">
+          <span>Let's Find Out</span>
+          <span class="btn-arrow">🚀</span>
+        </button>
+
+        <p class="disclaimer">⚠️ Results are 100% scientific. We have graphs.</p>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         SCREEN 2: Questions
+    ═══════════════════════════════════════════ -->
+    <div id="screen-questions" class="screen">
+      <div class="card questions-card">
+
+        <!-- Progress Bar -->
+        <div class="progress-wrap">
+          <div class="progress-bar">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+          <span id="progressLabel" class="progress-label">Question 1 of 5</span>
+        </div>
+
+        <!-- Question Container (JS swaps content) -->
+        <div id="questionContainer" class="question-container">
+          <!-- Injected by JS -->
+        </div>
+
+        <!-- Navigation -->
+        <div class="q-nav">
+          <button id="btnBack" class="btn btn-ghost" onclick="prevQuestion()" hidden>← Back</button>
+          <button id="btnNext" class="btn btn-next" onclick="nextQuestion()">Next →</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         SCREEN 3: Loading
+    ═══════════════════════════════════════════ -->
+    <div id="screen-loading" class="screen">
+      <div class="card loading-card">
+        <div class="dna-spinner">🧬</div>
+        <h2 class="loading-title">Analysing your humanity…</h2>
+        <div id="loadingSteps" class="loading-steps">
+          <p class="load-step active" data-step="0">🔬 Scanning brain wrinkles…</p>
+          <p class="load-step" data-step="1">📊 Calculating snack dependency…</p>
+          <p class="load-step" data-step="2">🌀 Consulting the chaos oracle…</p>
+          <p class="load-step" data-step="3">✅ Generating embarrassing verdict…</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         SCREEN 4: Result
+    ═══════════════════════════════════════════ -->
+    <div id="screen-result" class="screen">
+      <div class="card result-card">
+
+        <div id="resultBadge" class="result-badge">🏆 OFFICIAL VERDICT</div>
+        <div id="resultEmoji" class="result-main-emoji">🐼</div>
+        <h2 id="resultTitle" class="result-title">Loading…</h2>
+        <p id="resultHeadline" class="result-headline"></p>
+        <p id="resultVerdict" class="result-verdict"></p>
+
+        <!-- Stats bars -->
+        <div id="statsSection" class="stats-section">
+          <h3 class="stats-heading">📊 Your Breakdown</h3>
+          <div id="statsBars" class="stats-bars"></div>
+        </div>
+
+        <!-- Analysis bullets -->
+        <div id="analysisSection" class="analysis-section">
+          <h3 class="analysis-heading">🔍 Deep Analysis</h3>
+          <ul id="analysisList" class="analysis-list"></ul>
+        </div>
+
+        <!-- Actions -->
+        <div class="result-actions">
+          <button class="btn btn-play-again" onclick="playAgain()">
+            <span>🔄 Play Again</span>
+          </button>
+          <button class="btn btn-share" onclick="shareResult()">
+            <span>📤 Share Result</span>
+          </button>
+        </div>
+
+        <p class="result-footer">Certified by the Institute of Questionable Sciences™</p>
+      </div>
+    </div>
+
+  </div><!-- /game-shell -->
+
+  <!-- Sound effects (Web Audio API — no files needed) -->
+  <script src="/static/script.js"></script>
+</body>
+</html>
